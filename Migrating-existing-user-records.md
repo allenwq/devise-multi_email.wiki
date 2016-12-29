@@ -1,6 +1,6 @@
 Before you remove the `email` column you can use this method to migrate your emails from the user to the emails table: 
 
-```
+```ruby
 def update_emails
   existing_email = self.read_attribute_before_type_cast('email')
   if email == nil && existing_email != ''
@@ -17,12 +17,12 @@ def update_emails
 end
 ```
 In Rails console:
-```
+```ruby
 User.find_each(&:update_emails)
 ```
 
 After you have migrated all emails you can remove the `email` column: 
-```
+```bash
 rails g migration remove_email_from_users email:string
 rake db:migrate
 ```
