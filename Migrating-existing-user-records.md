@@ -1,6 +1,7 @@
 Before you remove the `email` column you can use this method to migrate your emails from the user to the emails table: 
 
 ```ruby
+# models/user.rb
 def update_emails
   # fetch the email attribute directly from the table
   existing_email = self.read_attribute_before_type_cast('email')
